@@ -2,3 +2,5 @@
 /initmem
 /initmem.exe
 /.initmem/
+/.initmem.lock
+.DS_Store
