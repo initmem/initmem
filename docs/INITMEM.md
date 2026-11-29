@@ -20,10 +20,16 @@ Follow the entry point to the list. Look for entries that match both the questio
 
 ## Versioning and recovery
 
-Before modifying, moving, or deleting an existing list or topic file, verify that its complete current contents can be recovered. If a stored version matches exactly, record its version identifier and file path. Otherwise, copy the original into a fresh version directory under `.initmem/backups/`, preserving its relative path, and verify the copy byte for byte. Proceed once recovery is assured.
+Before modifying, moving, or deleting an existing entry point, list, or topic file, verify that its complete current contents can be recovered. If a stored version matches exactly, record its version identifier and file path. Otherwise, copy the original into a fresh version directory under `.initmem/backups/`, preserving its relative path, and verify the copy byte for byte. Proceed once recovery is assured.
 
 Reread the target immediately before writing. If it has changed, protect the new original and merge your changes into it. Review the diff and affected links after writing. When restoring, compare the selected version with the current contents and retain later revisions that still apply.
 
 ## Maintenance
 
-When asked to review the entire collection, inspect the list and every topic, including unreferenced files. Merge equivalent entries, investigate disagreements, repair broken references, and make every still-relevant topic reachable from the list. Read backups only for tracing history or recovery. Report the basis for revisions and anything that still needs verification.
+When asked to review the entire collection, inspect the persistent entry points actually loaded, the list, and every topic, including unreferenced files. Verify existing content against project files and relevant context; during initial setup, also use these sources to extract supported conclusions worth retrieving again. Integrate memories from entry points into the list under the writing and revision rules, expanding them into topics when needed. If an entry point and list share a file, retain the list contents. Remove duplicate memories from entry points while keeping direct operating instructions and memory navigation.
+
+Merge equivalent entries, investigate disagreements, repair broken references, and make every still-relevant topic reachable from the list. Read backups only for tracing history or recovery. Report the basis for revisions and anything that still needs verification.
+
+## Protocol updates
+
+When the user requests a protocol update, download the [official protocol](https://initmem.com/INITMEM.md) to a temporary location. Confirm that the download succeeded and starts with `# initmem memory protocol`, then read the full text. If it fails, stop the update and explain why. Leave identical content unchanged. If it differs, protect the local protocol under the versioning and recovery rules, compare and merge the texts, preserve local customizations, and check affected references.

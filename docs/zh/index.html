@@ -2,21 +2,21 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="为 agent 接入基于 Markdown 文件的 initmem 记忆协议，建立或整合共用的记忆清单。">
+<meta name="description" content="为 Agent 接入 initmem 记忆系统，用文件保存、查找和更新项目记忆。">
 <link rel="alternate" hreflang="en" href="https://initmem.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://initmem.com/zh/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23254f42'/><text x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23f7f6f1' text-anchor='middle'>m</text></svg>">
-<title>initmem · 接入记忆协议</title>
+<title>initmem · 项目记忆系统</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}nav{display:flex;align-items:center;gap:18px;font:500 15px "DM Sans",system-ui,sans-serif}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer;transition:background-color .15s,transform .1s}button:hover{background:#1d3f34}button:active{transform:translateY(1px)}a{color:#254f42;text-underline-offset:3px}a:hover{color:#17332a}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #254f42;outline-offset:2px}#status{font-size:14px;color:#254f42}
 </style>
 <link rel="stylesheet" href="../quick-start.css">
 <main>
 <header><span>initmem</span><nav aria-label="链接"><a href="https://github.com/initmem/initmem">GitHub</a><a href="../" lang="en" hreflang="en">English</a></nav></header>
-<h1>接入记忆协议</h1>
+<h1>为 Agent 接入记忆系统</h1>
 <p>复制提示词发给 Agent，即可为项目建立记忆。纯文件记忆，轻量化，适用广！</p>
 <label for="prompt">Agent 提示词</label>
-<textarea id="prompt" readonly>请在当前目录接入 initmem 记忆协议。从 https://initmem.com/zh/INITMEM.md 下载协议到临时位置，确认下载成功且正文以「# initmem 记忆协议」开头，再读取全文。下载失败时停止并说明原因。
+<textarea id="prompt" readonly>请在当前目录接入 initmem 记忆系统。从 https://initmem.com/zh/INITMEM.md 下载协议到临时位置，确认下载成功且正文以「# initmem 记忆协议」开头，再读取全文。下载失败时停止并说明原因。
 
 检查已有协议、记忆清单、主题文件及你实际会加载的持久入口。首次接入时，将下载的正文保存为 INITMEM.md，默认使用 MEMORY.md 作为清单。已有协议若内容一致就复用；若有本地修订，先保存可恢复的原文，比较并保留自定义内容。同名文件另有用途时保留它，选择空闲路径。
 
@@ -29,6 +29,7 @@
 <div><dt>回顾记忆</dt><dd>「回顾一下项目记忆，单元测试怎么跑？」</dd></div>
 <div><dt>更新约定</dt><dd>「单元测试已经改用 <code>pnpm test</code>，请更新之前的记录。」</dd></div>
 <div><dt>整理记忆</dt><dd>「整理项目记忆，合并重复条目，把需要我确认的分歧列出来。」</dd></div>
+<div><dt>更新系统</dt><dd>「更新 initmem。」</dd></div>
 </dl>
 <p>通常只要说明要记住、回顾或整理什么，Agent 就能结合上下文处理项目记忆，无需固定口令。</p>
 </section>

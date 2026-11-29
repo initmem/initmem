@@ -2,21 +2,21 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Set up the file-based initmem memory protocol in your project or integrate existing agent memories into a shared list.">
+<meta name="description" content="Set up initmem for your Agent to save, find, and update project memory in files.">
 <link rel="alternate" hreflang="en" href="https://initmem.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://initmem.com/zh/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23254f42'/><text x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23f7f6f1' text-anchor='middle'>m</text></svg>">
-<title>initmem · Memory protocol</title>
+<title>initmem · Project memory system</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}nav{display:flex;align-items:center;gap:18px;font:500 15px "DM Sans",system-ui,sans-serif}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer;transition:background-color .15s,transform .1s}button:hover{background:#1d3f34}button:active{transform:translateY(1px)}a{color:#254f42;text-underline-offset:3px}a:hover{color:#17332a}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #254f42;outline-offset:2px}#status{font-size:14px;color:#254f42}
 </style>
 <link rel="stylesheet" href="./quick-start.css">
 <main>
 <header><span>initmem</span><nav aria-label="Links"><a href="https://github.com/initmem/initmem">GitHub</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">中文</a></nav></header>
-<h1>Set up initmem</h1>
+<h1>Give your Agent a memory system</h1>
 <p>Copy the prompt to your Agent to set up project memory. Pure file-based, lightweight, and works everywhere.</p>
 <label for="prompt">Agent prompt</label>
-<textarea id="prompt" readonly>Set up the initmem memory protocol in the current directory. Download https://initmem.com/INITMEM.md to a temporary location. Verify that the download succeeded and starts with “# initmem memory protocol”, then read the full text. If the download fails, stop and explain why.
+<textarea id="prompt" readonly>Set up the initmem memory system in the current directory. Download https://initmem.com/INITMEM.md to a temporary location. Verify that the download succeeded and starts with “# initmem memory protocol”, then read the full text. If the download fails, stop and explain why.
 
 Inspect the existing protocol, memory list, topic files, and the persistent entry point you actually load. For a new setup, save the downloaded text as INITMEM.md and use MEMORY.md as the default list. Reuse an identical protocol. If a local version differs, preserve a recoverable copy and compare the texts before merging. Keep local customizations. If a filename already serves another purpose, choose an unused path.
 
@@ -29,6 +29,7 @@ To integrate existing memories, protect the full current contents of each file b
 <div><dt>Recall</dt><dd>“Check project memory. How do we run unit tests?”</dd></div>
 <div><dt>Update</dt><dd>“We now use <code>pnpm test</code> for unit tests. Update the existing entry.”</dd></div>
 <div><dt>Tidy up</dt><dd>“Tidy up project memory. Merge duplicates and flag disagreements for me to review.”</dd></div>
+<div><dt>Update system</dt><dd>“Update initmem.”</dd></div>
 </dl>
 <p>Usually, telling your agent what to remember, recall, or tidy up is enough. You can use your own words.</p>
 </section>
