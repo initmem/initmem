@@ -10,6 +10,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}nav{display:flex;align-items:center;gap:18px;font:500 15px "DM Sans",system-ui,sans-serif}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer;transition:background-color .15s,transform .1s}button:hover{background:#1d3f34}button:active{transform:translateY(1px)}a{color:#254f42;text-underline-offset:3px}a:hover{color:#17332a}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #254f42;outline-offset:2px}#status{font-size:14px;color:#254f42}
 </style>
+<link rel="stylesheet" href="../quick-start.css">
 <main>
 <header><span>initmem</span><nav aria-label="链接"><a href="https://github.com/initmem/initmem">GitHub</a><a href="../" lang="en" hreflang="en">English</a></nav></header>
 <h1>接入记忆协议</h1>
@@ -21,6 +22,16 @@
 
 已有记忆按协议融合：先保护每个待改文件的完整原文，沿用原有权威清单，按含义去重，保留依据、适用条件和未决分歧。入口注明采用 initmem，并指向实际协议和清单。核对所有受影响的引用，汇报接入路径及改动。</textarea>
 <footer><button id="copy" type="button">复制提示词</button><a href="./INITMEM.md" download>下载 INITMEM.md</a><span id="status" role="status"></span></footer>
+<section class="quick-start">
+<h2>接入后怎么用</h2>
+<dl>
+<div><dt>记住约定</dt><dd>「记住，这个项目用 <code>npm test</code> 跑单元测试。」</dd></div>
+<div><dt>回顾记忆</dt><dd>「回顾一下项目记忆，单元测试怎么跑？」</dd></div>
+<div><dt>更新约定</dt><dd>「单元测试已经改用 <code>pnpm test</code>，请更新之前的记录。」</dd></div>
+<div><dt>整理记忆</dt><dd>「整理项目记忆，合并重复条目，把需要我确认的分歧列出来。」</dd></div>
+</dl>
+<p>通常只要说明要记住、回顾或整理什么，Agent 就能结合上下文处理项目记忆，无需固定口令。</p>
+</section>
 </main>
 <script>
 const promptBox = document.querySelector('#prompt');

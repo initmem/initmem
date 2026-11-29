@@ -10,6 +10,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}nav{display:flex;align-items:center;gap:18px;font:500 15px "DM Sans",system-ui,sans-serif}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer;transition:background-color .15s,transform .1s}button:hover{background:#1d3f34}button:active{transform:translateY(1px)}a{color:#254f42;text-underline-offset:3px}a:hover{color:#17332a}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #254f42;outline-offset:2px}#status{font-size:14px;color:#254f42}
 </style>
+<link rel="stylesheet" href="./quick-start.css">
 <main>
 <header><span>initmem</span><nav aria-label="Links"><a href="https://github.com/initmem/initmem">GitHub</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">中文</a></nav></header>
 <h1>Set up initmem</h1>
@@ -21,6 +22,16 @@ Inspect the existing protocol, memory list, topic files, and the persistent entr
 
 To integrate existing memories, protect the full current contents of each file before changing it. Keep the authoritative list, merge entries by meaning, and preserve evidence, conditions, and unresolved disagreements. Identify initmem in the entry point and link to the actual protocol and list. Check affected links and report the paths and changes.</textarea>
 <footer><button id="copy" type="button">Copy prompt</button><a href="./INITMEM.md" download>Download INITMEM.md</a><span id="status" role="status"></span></footer>
+<section class="quick-start">
+<h2>Use project memory</h2>
+<dl>
+<div><dt>Remember</dt><dd>“Remember that we run unit tests with <code>npm test</code> in this project.”</dd></div>
+<div><dt>Recall</dt><dd>“Check project memory. How do we run unit tests?”</dd></div>
+<div><dt>Update</dt><dd>“We now use <code>pnpm test</code> for unit tests. Update the existing entry.”</dd></div>
+<div><dt>Tidy up</dt><dd>“Tidy up project memory. Merge duplicates and flag disagreements for me to review.”</dd></div>
+</dl>
+<p>Usually, telling your agent what to remember, recall, or tidy up is enough. You can use your own words.</p>
+</section>
 </main>
 <script>
 const promptBox = document.querySelector('#prompt');
