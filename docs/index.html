@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>initmem · Memory protocol</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer}a{color:#254f42}#status{font-size:14px}
+</style>
+<main>
+<header>initmem <a href="./zh/" lang="zh-CN" hreflang="zh-CN">中文</a></header>
+<h1>Set up initmem</h1>
+<p>Paste this prompt into your agent to start a memory list or bring existing memories into initmem.</p>
+<label for="prompt">Agent prompt</label>
+<textarea id="prompt" readonly>Set up the initmem memory protocol in the current directory. Download https://initmem.github.io/initmem/INITMEM.md to a temporary location. Verify that the download succeeded and starts with “# initmem memory protocol”, then read the full text. If the download fails, stop and explain why.
+
+Inspect the existing protocol, memory list, topic files, and the persistent entry point you actually load. For a new setup, save the downloaded text as INITMEM.md and use MEMORY.md as the default list. Reuse an identical protocol. If a local version differs, preserve a recoverable copy and compare the texts before merging. Keep local customizations. If a filename already serves another purpose, choose an unused path.
+
+To integrate existing memories, protect the full current contents of each file before changing it. Keep the authoritative list, merge entries by meaning, and preserve evidence, conditions, and unresolved disagreements. Identify initmem in the entry point and link to the actual protocol and list. Check affected links and report the paths and changes.</textarea>
+<footer><button id="copy" type="button">Copy prompt</button><a href="./INITMEM.md" download>Download INITMEM.md</a><span id="status" role="status"></span></footer>
+</main>
+<script>
+const promptBox = document.querySelector('#prompt');
+promptBox.value = promptBox.value.replace('https://initmem.github.io/initmem/INITMEM.md', new URL('./INITMEM.md', document.baseURI).href);
+document.querySelector('#copy').onclick = async () => {
+  const status = document.querySelector('#status');
+  try {
+    await navigator.clipboard.writeText(promptBox.value);
+    status.textContent = 'Copied';
+  } catch {
+    promptBox.focus();
+    promptBox.select();
+    status.textContent = 'Prompt selected. Use your system copy command.';
+  }
+};
+</script>
+</html>

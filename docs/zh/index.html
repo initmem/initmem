@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>initmem · 接入记忆协议</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer}a{color:#254f42}#status{font-size:14px}
+</style>
+<main>
+<header>initmem <a href="../" lang="en" hreflang="en">English</a></header>
+<h1>接入记忆协议</h1>
+<p>将提示词粘贴给当前 agent，即可建立记忆清单，或将已有记忆接入同一份协议。</p>
+<label for="prompt">Agent 提示词</label>
+<textarea id="prompt" readonly>请在当前目录接入 initmem 记忆协议。从 https://initmem.github.io/initmem/zh/INITMEM.md 下载协议到临时位置，确认下载成功且正文以「# initmem 记忆协议」开头，再读取全文。下载失败时停止并说明原因。
+
+检查已有协议、事实清单、主题文件及你实际会加载的持久入口。首次接入时，将下载的正文保存为 INITMEM.md，默认使用 MEMORY.md 作为清单。已有协议若内容一致就复用；若有本地修订，先保存可恢复的原文，比较并保留自定义内容。同名文件另有用途时保留它，选择空闲路径。
+
+已有记忆按协议融合：先保护每个待改文件的完整原文，沿用原有权威清单，按含义去重，保留依据、适用条件和未决分歧。入口注明采用 initmem，并指向实际协议和清单。核对所有受影响的引用，汇报接入路径及改动。</textarea>
+<footer><button id="copy" type="button">复制提示词</button><a href="./INITMEM.md" download>下载 INITMEM.md</a><span id="status" role="status"></span></footer>
+</main>
+<script>
+const promptBox = document.querySelector('#prompt');
+promptBox.value = promptBox.value.replace('https://initmem.github.io/initmem/zh/INITMEM.md', new URL('./INITMEM.md', document.baseURI).href);
+document.querySelector('#copy').onclick = async () => {
+  const status = document.querySelector('#status');
+  try {
+    await navigator.clipboard.writeText(promptBox.value);
+    status.textContent = '已复制';
+  } catch {
+    promptBox.focus();
+    promptBox.select();
+    status.textContent = '已选中提示词，请使用系统复制命令。';
+  }
+};
+</script>
+</html>
