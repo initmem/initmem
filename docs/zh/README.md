@@ -4,15 +4,13 @@
 
 [复制中文接入提示词](https://initmem.com/zh/) · [阅读协议](INITMEM.md) · [清单模板](MEMORY.md) · [English](../../README.md)
 
-将提示词粘贴给可以读取目标目录的 agent。离线接入时，复制协议和清单模板，在持久入口链接这两个文件。
+## 通过 agent 接入或升级
 
-## 可选 CLI
-
-使用 Rust 1.84 或更高版本执行 `cargo build --release --offline` 构建。运行 `target/release/initmem --help` 查看选项（支持 `-y`/`--yes` 跳过确认与 `-V`/`--version`）。初始化器会先预览变更、请求确认，并在改写前将已有待改文件备份到 `.initmem/backups/`；它使用 `AGENTS.md` 作为记忆清单并安装受管协议块。
+打开引导页并把提示词粘贴给可以读取目标目录的 agent。同一组提示词适用于首次建立记忆清单、融合已有记忆，以及后续升级本地协议与规则（`INITMEM.md`）。离线接入时，从同一语言目录复制协议和清单模板，并在持久入口链接这两个文件。
 
 ## 发布
 
-GitHub Pages 直接从 `main` 分支的 `docs` 目录提供服务。英文页面与协议位于 `docs/` 根目录，中文文件位于 `docs/zh/`。请直接就地编辑协议文件，使页面下载与 CLI 内置的英文协议保持同一来源。
+GitHub Pages 直接从 `main` 分支的 `docs` 目录提供服务。英文页面与协议位于 `docs/` 根目录，中文文件位于 `docs/zh/`。请直接就地编辑协议文件，使页面与下载保持同步。
 
 ## 许可协议
 
