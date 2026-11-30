@@ -31,7 +31,7 @@ Usually, telling your agent what to remember, recall, or tidy up is enough. You 
 
 ## Publishing
 
-GitHub Pages serves the `docs` directory on `main`. The English page and protocol live at its root. Chinese files live under `zh/`. Edit the protocol in place so the setup pages and downloads stay in sync.
+GitHub Actions publishes the website from `docs` on `main`. Before deployment, it replaces both protocol downloads with the latest published Release assets (`INITMEM.en.md` and `INITMEM.zh-CN.md`) and updates the displayed version. The stable download URLs always serve released protocols; unreleased edits stay in the repository. Publishing a Release or pushing to `main` triggers deployment.
 
 ## License
 

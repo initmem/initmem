@@ -1,0 +1,58 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, released, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Use latest released protocols
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          release_tag=$(gh release view --json tagName --jq .tagName)
+          release_dir=$(mktemp -d)
+          gh release download "$release_tag" --pattern INITMEM.en.md --pattern INITMEM.zh-CN.md --dir "$release_dir"
+          cp "$release_dir/INITMEM.en.md" docs/INITMEM.md
+          cp "$release_dir/INITMEM.zh-CN.md" docs/zh/INITMEM.md
+          RELEASE_TAG="$release_tag" python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ['RELEASE_TAG']
+          if not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
+              raise SystemExit(f'Unsupported release tag: {tag}')
+          for name in ('docs/index.html', 'docs/zh/index.html'):
+              path = Path(name)
+              path.write_text(re.sub(r'v\d+\.\d+\.\d+', tag, path.read_text()))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
