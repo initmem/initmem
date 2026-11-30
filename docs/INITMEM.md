@@ -1,6 +1,6 @@
 ---
 name: initmem memory protocol
-version: v0.1.0
+version: v0.1.1
 release_date: '2026-11-30'
 download_url: https://initmem.com/INITMEM.md
 protocol_type: file-based agent memory protocol
@@ -27,6 +27,8 @@ Follow the entry point to the list. Look for entries that match both the questio
 
 ## Writing and revision
 
+Before writing, distinguish operating instructions from project knowledge. Put instructions that must be followed consistently in the persistent entry point actually loaded. Put facts, decisions, and evidence for on-demand retrieval in the list or topics. Maintain each piece of content in one place.
+
 1. Record conclusions that have supporting evidence and are worth retrieving again. Keep each claim within the scope of its evidence. For a conclusion likely to change, include the verification date and source.
 2. Before writing, check for an existing entry with the same meaning. Put new entries first. When a conclusion changes materially, revise its existing entry and move it to the top. Keep its position for wording-only edits.
 3. When two entries appear to conflict, check their conditions and periods of validity. If their conditions differ, state each explicitly. If the conditions match and the evidence is inconclusive, preserve the disagreement until it can be verified. List order indicates only the sequence of revisions.
@@ -40,7 +42,7 @@ Reread the target immediately before writing. If it has changed, protect the new
 
 ## Maintenance
 
-When asked to review the entire collection, inspect the persistent entry points actually loaded, the list, and every topic, including unreferenced files. Verify existing content against project files and relevant context; during initial setup, also use these sources to extract supported conclusions worth retrieving again. Integrate memories from entry points into the list under the writing and revision rules, expanding them into topics when needed. If an entry point and list share a file, retain the list contents. Remove duplicate memories from entry points while keeping direct operating instructions and memory navigation.
+When asked to review the entire collection, inspect the persistent entry points actually loaded, the list, and every topic, including unreferenced files. Verify existing content against project files and relevant context; during initial setup, also use these sources to extract supported conclusions worth retrieving again. Check content placement under the writing and revision rules: move ongoing operating instructions from the list or topics into the persistent entry points actually loaded, and move project knowledge for on-demand retrieval from entry points into the list or topics. After moving content, remove the duplicate original and update references, preserving valid evidence, conditions, and unresolved disagreements. If an entry point and list share a file, clearly distinguish operating instructions, memory navigation, and list contents.
 
 Merge equivalent entries, investigate disagreements, repair broken references, and make every still-relevant topic reachable from the list. Read backups only for tracing history or recovery. Report the basis for revisions and anything that still needs verification.
 
