@@ -1,3 +1,17 @@
+---
+name: initmem 记忆协议
+version: v0.1.0
+release_date: '2026-11-30'
+download_url: https://initmem.com/zh/INITMEM.md
+protocol_type: 基于文件的 Agent 记忆协议
+license: MIT
+maintainer: Herald Yu
+repository: https://github.com/initmem/initmem
+website: https://initmem.com/
+modification_boundary: >-
+  日常记忆写入和整理不得修改协议；仅在用户要求更新协议或调整规则时修订，并保护完整原文、保留本地定制。
+---
+
 # initmem 记忆协议
 
 ## 文件与引用
@@ -32,4 +46,4 @@
 
 ## 协议更新
 
-用户要求更新协议时，从[官方协议地址](https://initmem.com/zh/INITMEM.md)下载到临时位置，确认下载成功且正文以 `# initmem 记忆协议` 开头，再阅读全文；失败则停止更新并说明原因。内容一致则无需改动；有差异时，按版本与恢复规则保护本地协议原文，比较后合并，保留本地定制，并核对受影响的引用。
+用户要求更新协议时，从[官方协议地址](https://initmem.com/zh/INITMEM.md)下载到临时位置，确认下载成功且含有 YAML frontmatter（`name: initmem 记忆协议`）及标题 `# initmem 记忆协议`，再阅读全文；失败则停止更新并说明原因。内容一致则无需改动；有差异时，按版本与恢复规则保护本地协议原文，比较后合并，保留本地定制，并核对受影响的引用。

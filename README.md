@@ -9,7 +9,7 @@ A file-based memory protocol for agents. Keep one shared memory list, put longer
 Open your agent in the project directory. Click the copy button in the upper-right corner of the code block, then paste the prompt into the agent and send it. Use the same prompt for a new setup or an upgrade.
 
 ```text
-Set up the initmem memory protocol in the current directory. Download https://initmem.com/INITMEM.md to a temporary location. Verify that the download succeeded and starts with “# initmem memory protocol”, then read the full text. If the download fails, stop and explain why.
+Set up the initmem memory protocol in the current directory. Download https://initmem.com/INITMEM.md to a temporary location. Verify that the download succeeded and has YAML frontmatter with `name: initmem memory protocol` and the heading “# initmem memory protocol”, then read the full text. If the download fails, stop and explain why.
 
 Inspect the existing protocol, memory list, topic files, and the persistent entry point you actually load. For a new setup, save the downloaded text as INITMEM.md and use MEMORY.md as the default list. Reuse an identical protocol. If a local version differs, preserve a recoverable copy and compare the texts before merging. Keep local customizations. If a filename already serves another purpose, choose an unused path.
 

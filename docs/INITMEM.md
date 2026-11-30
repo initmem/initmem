@@ -1,3 +1,17 @@
+---
+name: initmem memory protocol
+version: v0.1.0
+release_date: '2026-11-30'
+download_url: https://initmem.com/INITMEM.md
+protocol_type: file-based agent memory protocol
+license: MIT
+maintainer: Herald Yu
+repository: https://github.com/initmem/initmem
+website: https://initmem.com/
+modification_boundary: >-
+  Do not modify the protocol during routine memory writing or maintenance. Revise it only when the user requests an update or rule change; preserve the complete original and local customizations.
+---
+
 # initmem memory protocol
 
 ## Files and references
@@ -32,4 +46,4 @@ Merge equivalent entries, investigate disagreements, repair broken references, a
 
 ## Protocol updates
 
-When the user requests a protocol update, download the [official protocol](https://initmem.com/INITMEM.md) to a temporary location. Confirm that the download succeeded and starts with `# initmem memory protocol`, then read the full text. If it fails, stop the update and explain why. Leave identical content unchanged. If it differs, protect the local protocol under the versioning and recovery rules, compare and merge the texts, preserve local customizations, and check affected references.
+When the user requests a protocol update, download the [official protocol](https://initmem.com/INITMEM.md) to a temporary location. Confirm that the download succeeded and has YAML frontmatter with `name: initmem memory protocol` and the heading `# initmem memory protocol`, then read the full text. If it fails, stop the update and explain why. Leave identical content unchanged. If it differs, protect the local protocol under the versioning and recovery rules, compare and merge the texts, preserve local customizations, and check affected references.

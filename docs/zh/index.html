@@ -16,7 +16,7 @@
 <h1>为 Agent 接入记忆系统</h1>
 <p>复制提示词发给 Agent，即可为项目建立记忆。纯文件记忆，轻量化，适用广！</p>
 <label for="prompt">Agent 提示词</label>
-<textarea id="prompt" readonly>请在当前目录接入 initmem 记忆系统。从 https://initmem.com/zh/INITMEM.md 下载协议到临时位置，确认下载成功且正文以「# initmem 记忆协议」开头，再读取全文。下载失败时停止并说明原因。
+<textarea id="prompt" readonly>请在当前目录接入 initmem 记忆系统。从 https://initmem.com/zh/INITMEM.md 下载协议到临时位置，确认下载成功且含有 YAML frontmatter（`name: initmem 记忆协议`）及标题「# initmem 记忆协议」，再读取全文。下载失败时停止并说明原因。
 
 检查已有协议、记忆清单、主题文件及你实际会加载的持久入口。首次接入时，将下载的正文保存为 INITMEM.md，默认使用 MEMORY.md 作为清单。已有协议若内容一致就复用；若有本地修订，先保存可恢复的原文，比较并保留自定义内容。同名文件另有用途时保留它，选择空闲路径。
 
