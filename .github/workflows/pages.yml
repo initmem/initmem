@@ -36,20 +36,32 @@ jobs:
           release_tag=$(gh release view --json tagName --jq .tagName)
           release_dir=$(mktemp -d)
           gh release download "$release_tag" --pattern INITMEM.en.md --pattern INITMEM.zh-CN.md --dir "$release_dir"
+          ruby - "$release_tag" "$release_dir" <<'RUBY'
+          require 'date'
+          require 'yaml'
+
+          tag, dir = ARGV
+          abort "Unsupported release tag: #{tag}" unless /\Av0\.1\.\d+\z/.match?(tag)
+          protocols = [
+            ['INITMEM.en.md', 'initmem memory protocol', 'https://initmem.com/INITMEM.md'],
+            ['INITMEM.zh-CN.md', 'initmem 记忆协议', 'https://initmem.com/zh/INITMEM.md']
+          ]
+          protocols.each do |file, name, url|
+            lines = File.read(File.join(dir, file), encoding: 'UTF-8').lines.map(&:chomp)
+            abort "#{file}: missing YAML frontmatter" unless lines.shift == '---' && (ending = lines.index('---'))
+            metadata = YAML.safe_load(lines.take(ending).join("\n"), permitted_classes: [Date])
+            expected = { 'name' => name, 'version' => tag, 'download_url' => url }
+            expected.each do |key, value|
+              abort "#{file}: expected #{key} = #{value}" unless metadata.is_a?(Hash) && metadata[key] == value
+            end
+            abort "#{file}: missing protocol heading" unless lines.drop(ending + 1).find { |line| !line.strip.empty? } == "# #{name}"
+          end
+          %w[docs/index.html docs/zh/index.html].each do |path|
+            File.write(path, File.read(path).gsub(/v\d+\.\d+\.\d+/, tag))
+          end
+          RUBY
           cp "$release_dir/INITMEM.en.md" docs/INITMEM.md
           cp "$release_dir/INITMEM.zh-CN.md" docs/zh/INITMEM.md
-          RELEASE_TAG="$release_tag" python3 - <<'PY'
-          import os
-          import re
-          from pathlib import Path
-
-          tag = os.environ['RELEASE_TAG']
-          if not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
-              raise SystemExit(f'Unsupported release tag: {tag}')
-          for name in ('docs/index.html', 'docs/zh/index.html'):
-              path = Path(name)
-              path.write_text(re.sub(r'v\d+\.\d+\.\d+', tag, path.read_text()))
-          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs

@@ -31,7 +31,9 @@
 
 ## 发布
 
-GitHub Pages 直接从 `main` 分支的 `docs` 目录提供服务。英文页面与协议位于 `docs/` 根目录，中文文件位于 `docs/zh/`。请直接就地编辑协议文件，使页面与下载保持同步。
+1. 同步两份协议的版本号和发布日期。发布 `v0.1.x` GitHub Release，标题和说明使用英文。仅手动附加两份协议：将 `docs/INITMEM.md` 命名为 `INITMEM.en.md`，将 `docs/zh/INITMEM.md` 命名为 `INITMEM.zh-CN.md`。
+2. 从 `main` 手动运行 `pages.yml`。工作流校验最新 Release 的协议附件，再将它们随 `docs/` 部署到官网。
+3. 核对中英文首页的版本号，并确认[英文下载](https://initmem.com/INITMEM.md)和[中文下载](https://initmem.com/zh/INITMEM.md)与对应附件逐字节一致。
 
 ## 许可协议
 

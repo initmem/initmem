@@ -31,7 +31,9 @@ Usually, telling your agent what to remember, recall, or tidy up is enough. You 
 
 ## Publishing
 
-GitHub Actions publishes the website from `docs` on `main`. Before deployment, it replaces both protocol downloads with the latest published Release assets (`INITMEM.en.md` and `INITMEM.zh-CN.md`) and updates the displayed version. The stable download URLs always serve released protocols; unreleased edits stay in the repository. Publishing a Release or pushing to `main` triggers deployment.
+1. Set the version and release date in both protocol files. Publish a `v0.1.x` GitHub Release with an English title and notes. Manually attach only `docs/INITMEM.md` as `INITMEM.en.md` and `docs/zh/INITMEM.md` as `INITMEM.zh-CN.md`.
+2. Run `pages.yml` from `main`. It deploys `docs/` with the validated protocol files from the latest Release.
+3. Check the version on both homepages and compare the [English](https://initmem.com/INITMEM.md) and [Chinese](https://initmem.com/zh/INITMEM.md) downloads byte for byte with their Release assets.
 
 ## License
 
