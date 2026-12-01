@@ -3,8 +3,6 @@ name: Publish website
 on:
   push:
     branches: [main]
-  release:
-    types: [published, released, edited, deleted]
   workflow_dispatch:
 
 permissions:
