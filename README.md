@@ -1,33 +1,39 @@
 # initmem
 
-A file-based memory protocol for agents. Keep one shared memory list, put longer notes in topic files, and let each agent use its own persistent entry point.
+A file-based memory system for agents. Keep one shared memory list, put longer notes in topic files, and let each agent use its own persistent entry point.
 
 [中文](docs/zh/README.md) · [Website](https://initmem.com/) · [Read the protocol](docs/INITMEM.md)
 
 ## Set up or upgrade with an agent
 
-Open your agent in the project directory. Click the copy button in the upper-right corner of the code block, then paste the prompt into the agent and send it. Use the same prompt for a new setup or an upgrade.
+Send this to an agent that can read and write files in your workspace.
 
 ```text
-Set up the initmem memory protocol in the current directory. Download https://initmem.com/INITMEM.md to a temporary location. Verify that the download succeeded and has YAML frontmatter with `name: initmem memory protocol` and the heading “# initmem memory protocol”, then read the full text. If the download fails, stop and explain why.
-
-Inspect the existing protocol, memory list, topic files, and the persistent entry point you actually load. For a new setup, save the downloaded text as INITMEM.md and use MEMORY.md as the default list. Reuse an identical protocol. If a local version differs, preserve a recoverable copy and compare the texts before merging. Keep local customizations. If a filename already serves another purpose, choose an unused path.
-
-To integrate existing memories, protect the full current contents of each file before changing it. Keep the authoritative list, merge entries by meaning, and preserve evidence, conditions, and unresolved disagreements. Identify initmem in the entry point and link to the actual protocol and list. Check affected links and report the paths and changes.
+Use https://initmem.com/ to set up the initmem memory system in this workspace.
 ```
 
-For offline setup, copy the [protocol](docs/INITMEM.md) and [memory list template](docs/MEMORY.md) to unused paths in your project. Link both files from the persistent instructions your agent loads.
+<details>
+<summary>Full setup prompt</summary>
 
-## Use project memory
+```text
+Set up the initmem memory system in this workspace. Download https://initmem.com/INITMEM.md to a temporary location. Check the YAML name `initmem memory protocol` and heading “# initmem memory protocol”, then read the full text. If the download or validation fails, stop and explain why.
 
-Ask your agent in plain language. These examples use a unit test command. Substitute the command your project actually uses.
+Follow the protocol to set up memory. Inspect the persistent entry point you actually load, reuse the authoritative list, and protect existing files and local customizations. For a new setup, default to INITMEM.md and MEMORY.md, choosing unused paths if either name is taken. For an existing setup, follow the update rules.
 
-- **Save a decision.** “We've confirmed that this project uses `npm test` for unit tests. Remember that for future sessions.”
-- **Look it up in a new session.** “How do I run unit tests in this project? Check project memory and show me the entry you used.”
-- **Revise a decision.** “We've switched to `pnpm test` for unit tests. Update the existing entry and any notes that refer to it.”
-- **Tidy the list.** “Review project memory, merge duplicate entries, fix broken links, and tell me which disagreements still need my input.”
+Add the memory lookup cue to the entry point and verify the protocol and list paths. If the list contains a supported conclusion, give me one question I can ask in a fresh conversation.
+```
 
-Usually, telling your agent what to remember, recall, or tidy up is enough. You can use your own words.
+</details>
+
+For offline setup, copy the [protocol](docs/INITMEM.md) and [list template](docs/MEMORY.md) to unused paths. Follow the setup section to configure the entry point and check its references. Once installed, ask “Update initmem” to upgrade.
+
+## Everyday use
+
+- **Remember** “Remember that our book club only books a venue for in-person meetings.”
+- **Ask next time** “Our next book club meeting is online. Do we need to book a venue?”
+- **Revise** “Starting next month, we only book a venue for in-person meetings of more than ten people. Remember that change.”
+- **Tidy one topic** “Tidy up just the book club notes.”
+- **Undo a change** “Undo the change I just made to our booking rule.”
 
 ## Publishing
 
