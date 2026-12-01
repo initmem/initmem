@@ -1,8 +1,20 @@
+<img src="docs/avatar.png" width="72" height="72" alt="initmem">
+
 # initmem
 
-A file-based memory system for agents. Keep one shared memory list, put longer notes in topic files, and let each agent use its own persistent entry point.
+initmem is a lightweight memory system for agents. Keep your preferences, decisions, and the reasons behind them in Markdown files you can read and edit. Your agent can consult them in a fresh conversation.
 
 [中文](docs/zh/README.md) · [Website](https://initmem.com/) · [Read the protocol](docs/INITMEM.md)
+
+## Behind the name
+
+The name initmem brings together init (short for initialize) and memory.
+
+We often begin before we have a blueprint. A developer runs `git init` to start a repository. A child lays out a sheet of paper to draw on. We take a cart as we walk into the grocery store. Each is an easy first step, even before we know what we want to write, draw, or buy.
+
+With initmem, keeping a memory can start just as easily. You can think of it as a lightweight way to remember, a simple memory protocol, or a framework to build on.
+
+Many things that go a long way begin with a small step like these.
 
 ## Set up or upgrade with an agent
 

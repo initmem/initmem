@@ -2,18 +2,25 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Use initmem to remember preferences and decisions across conversations with your agent.">
+<meta name="description" content="initmem is a lightweight memory system for agents. Keep your preferences, decisions, and the reasons behind them in Markdown files you can read and edit. Your agent can consult them in a fresh conversation.">
+<meta property="og:title" content="initmem · Pick up where your last conversation left off">
+<meta property="og:description" content="initmem is a lightweight memory system for agents. Keep your preferences, decisions, and the reasons behind them in Markdown files you can read and edit. Your agent can consult them in a fresh conversation.">
+<meta property="og:image" content="https://initmem.com/avatar.png">
+<meta property="og:url" content="https://initmem.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="alternate" hreflang="en" href="https://initmem.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://initmem.com/zh/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23254f42'/><text x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23f7f6f1' text-anchor='middle'>m</text></svg>">
+<link rel="icon" href="./avatar.png">
 <title>initmem · Memory system for agents</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#242e29;font:17px/1.65 "DM Sans",system-ui,sans-serif}main{max-width:780px;margin:auto;padding:8vh 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5ada4;padding-bottom:16px;font:600 22px monospace}nav{display:flex;align-items:center;gap:18px;font:500 15px "DM Sans",system-ui,sans-serif}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.16;margin:54px 0 14px}p{margin:0 0 28px}label{display:block;font-weight:650;margin-bottom:8px}textarea{width:100%;height:19em;border:1px solid #a4afa6;background:#fffefa;color:inherit;border-radius:6px;padding:20px;font:15px/1.7 "IBM Plex Mono",monospace;resize:vertical}footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}button{border:0;background:#254f42;color:white;border-radius:5px;padding:12px 22px;font:inherit;cursor:pointer;transition:background-color .15s,transform .1s}button:hover{background:#1d3f34}button:active{transform:translateY(1px)}a{color:#254f42;text-underline-offset:3px}a:hover{color:#17332a}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #254f42;outline-offset:2px}#status{font-size:14px;color:#254f42}
 </style>
 <link rel="stylesheet" href="./quick-start.css">
 <main>
-<header><span>initmem</span><nav aria-label="Links"><a href="https://github.com/initmem/initmem">GitHub</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">中文</a></nav></header>
+<header><span class="brand"><img src="./avatar.png" width="40" height="40" alt="">initmem</span><nav aria-label="Links"><a href="https://github.com/initmem/initmem">GitHub</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">中文</a></nav></header>
 <h1>Give your Agent a memory system</h1>
+<p>initmem is a lightweight memory system for agents. Keep your preferences, decisions, and the reasons behind them in Markdown files you can read and edit. Your agent can consult them in a fresh conversation.</p>
 <p>Send this to an agent that can read and write files in your workspace.</p>
 <textarea id="short-prompt" aria-label="Setup prompt" rows="2" readonly>Use https://initmem.com/ to set up the initmem memory system in this workspace.</textarea>
 <footer><button data-copy="short-prompt" type="button">Copy prompt</button><a href="./INITMEM.md">Download v0.1.3</a><a href="https://github.com/initmem/initmem/releases/tag/v0.1.3">Release notes</a><span id="status" role="status"></span></footer>
@@ -26,6 +33,12 @@ Follow the protocol to set up memory. Inspect the persistent entry point you act
 Add the memory lookup cue to the entry point and verify the protocol and list paths. If the list contains a supported conclusion, give me one question I can ask in a fresh conversation.</textarea>
 <button type="button" data-copy="prompt">Copy full prompt</button>
 </details>
+<section class="origin"><h2>Behind the name</h2>
+<p>The name initmem brings together init (short for initialize) and memory.</p>
+<p>We often begin before we have a blueprint. A developer runs <code>git init</code> to start a repository. A child lays out a sheet of paper to draw on. We take a cart as we walk into the grocery store. Each is an easy first step, even before we know what we want to write, draw, or buy.</p>
+<p>With initmem, keeping a memory can start just as easily. You can think of it as a lightweight way to remember, a simple memory protocol, or a framework to build on.</p>
+<p>Many things that go a long way begin with a small step like these.</p>
+</section>
 <section class="quick-start">
 <h2>Use memory in everyday conversations</h2>
 <dl>
@@ -37,6 +50,7 @@ Add the memory lookup cue to the entry point and verify the protocol and list pa
 <div><dt>Update the system</dt><dd>“Update initmem.”</dd></div>
 </dl>
 </section>
+
 </main>
 <script>
 const status = document.querySelector('#status');

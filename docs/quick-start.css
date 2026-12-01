@@ -49,3 +49,48 @@ details[open] summary {
     gap: .15rem;
   }
 }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.brand img {
+  border-radius: .45rem;
+}
+.quick-start h2 + p {
+  margin-top: .85rem;
+}
+
+.origin {
+  margin-top: 3rem;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background: #efefe6;
+  border-top: 3px solid #365945;
+}
+.origin h2 {
+  margin: 0 0 1.2rem;
+  font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.25 "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  color: #223e30;
+}
+.origin p {
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.origin p + p {
+  margin-top: 1em;
+}
+.origin h2 + p {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #c9cfbf;
+  color: #365945;
+}
+.origin p:last-child {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid #819880;
+  font: 500 1.16rem/1.65 "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  color: #254f42;
+  text-wrap: pretty;
+}
