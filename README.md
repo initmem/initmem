@@ -32,7 +32,7 @@ Set up the initmem memory system in this workspace. Download https://initmem.com
 
 Follow the protocol to set up memory. Inspect the persistent entry point you actually load, reuse the authoritative list, and protect existing files and local customizations. For a new setup, default to INITMEM.md and MEMORY.md, choosing unused paths if either name is taken. For an existing setup, follow the update rules.
 
-Add the memory lookup cue to the entry point and verify the protocol and list paths. If the list contains a supported conclusion, give me one question I can ask in a fresh conversation.
+State in the entry point when to consult and update memory and verify the protocol and list paths. If the list contains a supported conclusion, give me one question I can ask in a fresh conversation.
 ```
 
 </details>

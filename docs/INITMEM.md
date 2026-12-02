@@ -1,7 +1,7 @@
 ---
 name: initmem memory protocol
-version: v0.1.3
-release_date: '2026-12-01'
+version: v0.1.4
+release_date: '2026-12-02'
 download_url: https://initmem.com/INITMEM.md
 protocol_type: file-based agent memory protocol
 license: MIT
@@ -16,14 +16,14 @@ modification_boundary: >-
 
 ## Files and references
 
-- **Entry point.** In the persistent instructions the agent actually loads, identify initmem, link the protocol and the list, and include this cue: “When a question depends on earlier preferences, agreements, decisions, or their reasons in this context, consult memory first.” All entry points for the same collection share one list. The entry point and list may occupy the same file.
+- **Entry point.** In the persistent instructions the agent actually loads, identify initmem, link the protocol and the list, and include this cue: “Before answering, deciding, or acting, consult memory if you rely on earlier preferences, agreements, facts, decisions, or their basis. Handle requests to remember something or correct an existing memory during the current task, following the protocol. If you confirm a reusable new conclusion or find that an earlier one has changed or expired, update memory before the task ends.” All entry points for the same collection share one list. The entry point and list may occupy the same file.
 - **Protocol** (default `INITMEM.md`). Defines how to read, write, and maintain memory.
 - **Memory list** (default `MEMORY.md`). Holds current conclusions, one per Markdown bullet on a single line. Each entry states the conclusion and the conditions under which it applies, even if its links are hidden.
 - **Topic file** (`memory/<topic>.md`). Create one when a conclusion needs more detail. Open with the question the file answers, then give the evidence, details, or exceptions. Keep each detail in one place. Resolve relative links from the file containing the link.
 
 ## Retrieval
 
-Follow the entry point to the list. Look for entries that match both the question and the conditions. Follow links when you need to verify or expand a conclusion. If the list yields no match, search topic files and original sources. Stop once you have enough information. Skip unchanged files already read during this lookup.
+Follow the entry point to the list. Look for entries that match the task and its conditions. Follow links when you need to verify or expand a conclusion. If the list yields no match, search topic files and original sources. Stop once you have enough information. Skip unchanged files already read during this lookup.
 
 ## Setup
 
@@ -33,7 +33,7 @@ Verify that the entry point leads to the actual protocol and list. Report their 
 
 ## Writing and revision
 
-Keep each operating instruction in one place and ensure every agent it applies to loads it through its persistent entry point. Put facts, decisions, and evidence for on-demand retrieval in the list or topics.
+Keep each operating instruction in one place and ensure every agent it applies to loads it through its persistent entry point. Put facts, decisions, and evidence for on-demand retrieval in the list or topics. Limit routine writes to the conclusion at hand and the topics and references it affects.
 
 1. Record conclusions that have supporting evidence and are worth retrieving again. Keep each claim within the scope and time frame supported by its evidence. Treat a one-time request as applying only to that occasion. For a conclusion likely to change, include the verification date and source.
 2. Before writing, check for an existing entry with the same meaning. Put new entries first. When a conclusion changes materially, revise its existing entry and move it to the top. Keep its position for wording-only edits.
@@ -46,13 +46,13 @@ Before modifying, moving, or deleting an existing entry point, list, or topic fi
 
 All writers to a shared collection use the same lock. Next to the shared list, create the parent directory `.initmem/` if needed, then acquire the lock by atomically creating the directory `.initmem/write.lock`. If it exists, wait and retry. Pause all writers before clearing an abandoned lock.
 
-While holding the lock, reread the affected files, protect their current contents, merge your changes, and write. Check the diff and links, then release the lock. Release it on error as well. To undo one change, reverse only its effect on the current entries, topics, and references. Preserve later valid changes. If a later edit overlaps and the intended result is unclear, ask about that edit.
+While holding the lock, reread the affected files, protect their current contents, merge your changes, and write. Check the diff and references before releasing the lock. If a write or check fails, repair or undo the current change while holding the lock. Verify that affected entry points, instructions, and the list are usable before releasing it. To undo one change, reverse only its effect on the current entries, topics, and references. Preserve later valid changes. If a later edit overlaps and the intended result is unclear, ask about that edit.
 
 ## Maintenance
 
-When the user names a topic, review only the relevant entries, topic notes, and affected references. For a full review, inspect the persistent entry points, list, and every topic, including unreferenced files. Verify conclusions against available sources and context. During initial setup, also extract supported conclusions worth retrieving again.
+When the user asks to organize a topic, review only the relevant entries, topic notes, and affected references. For a full review, inspect the persistent entry points, list, and every topic, including unreferenced files. Verify conclusions against available sources and context. During initial setup, also extract supported conclusions worth retrieving again.
 
-Before moving an operating instruction, identify the agents it applies to. Keep the original until you verify that each of their entry points loads the instruction in its new location. Move facts and decisions used on demand from entry points into the list or topics. Update references and preserve valid evidence, conditions, and unresolved disagreements. If an entry point and list share a file, clearly distinguish operating instructions, memory navigation, and list contents.
+Before moving content, identify which agents each operating instruction applies to. Move facts and decisions used on demand from entry points into the list or topics, preserving valid evidence, conditions, and unresolved disagreements. Write the new content first, then switch references. From each affected entry point that agents actually load, verify that it leads to the protocol and the shared list, that applicable instructions still load automatically, and that the original questions and conditions still lead to valid conclusions. Once the new location is in use, remove the old content and repeat the loading and retrieval checks from the affected entry points. If an entry point and list share a file, clearly distinguish operating instructions, memory navigation, and list contents.
 
 Merge equivalent entries, investigate disagreements, repair broken references, and make every still-relevant topic reachable from the list. Read backups only for tracing history or recovery. Report the basis for revisions and anything that still needs verification.
 
