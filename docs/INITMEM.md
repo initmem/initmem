@@ -1,6 +1,6 @@
 ---
 name: initmem memory protocol
-version: v0.1.4
+version: v0.1.5
 release_date: '2026-12-02'
 download_url: https://initmem.com/INITMEM.md
 protocol_type: file-based agent memory protocol
@@ -27,7 +27,7 @@ Follow the entry point to the list. Look for entries that match the task and its
 
 ## Setup
 
-Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. Preserve existing files, choose unused paths for new ones, and merge existing memories by meaning. On first setup, use the official protocol and keep its original as the update baseline described below. For an existing installation, follow the update rules.
+Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. Preserve existing files, choose unused paths for new ones, and merge existing memories by meaning. On first setup, use the official protocol and keep its original as the update baseline described below. Extract supported, reusable conclusions from available sources and context during first setup. For an existing installation, follow the update rules.
 
 Verify that the entry point leads to the actual protocol and list. Report their locations. If the list contains a supported conclusion, suggest one ordinary question it can answer in a fresh conversation.
 
@@ -42,7 +42,7 @@ Keep each operating instruction in one place and ensure every agent it applies t
 
 ## Versioning and recovery
 
-Before modifying, moving, or deleting an existing entry point, list, or topic file, verify that its complete current contents can be recovered. If a stored version matches exactly, record its version identifier and file path. Otherwise, copy the original into a fresh version directory under `.initmem/backups/`, preserving its relative path, and verify the copy byte for byte. Proceed once recovery is assured.
+Before modifying, moving, or deleting an existing entry point, list, or topic file, verify that its complete current contents can be recovered. If a stored version matches exactly, record its version identifier and file path. Otherwise, copy the original into a fresh version directory under `.initmem/backups/`, preserving its relative path, and verify the copy byte for byte.
 
 All writers to a shared collection use the same lock. Next to the shared list, create the parent directory `.initmem/` if needed, then acquire the lock by atomically creating the directory `.initmem/write.lock`. If it exists, wait and retry. Pause all writers before clearing an abandoned lock.
 
@@ -50,7 +50,7 @@ While holding the lock, reread the affected files, protect their current content
 
 ## Maintenance
 
-When the user asks to organize a topic, review only the relevant entries, topic notes, and affected references. For a full review, inspect the persistent entry points, list, and every topic, including unreferenced files. Verify conclusions against available sources and context. During initial setup, also extract supported conclusions worth retrieving again.
+When the user asks to organize a topic, review only the relevant entries, topic notes, and affected references. For a full review, inspect the persistent entry points, list, and every topic, including unreferenced files. Verify conclusions against available sources and context.
 
 Before moving content, identify which agents each operating instruction applies to. Move facts and decisions used on demand from entry points into the list or topics, preserving valid evidence, conditions, and unresolved disagreements. Write the new content first, then switch references. From each affected entry point that agents actually load, verify that it leads to the protocol and the shared list, that applicable instructions still load automatically, and that the original questions and conditions still lead to valid conclusions. Once the new location is in use, remove the old content and repeat the loading and retrieval checks from the affected entry points. If an entry point and list share a file, clearly distinguish operating instructions, memory navigation, and list contents.
 
