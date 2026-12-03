@@ -23,14 +23,14 @@
 <p>initmem is an extremely lightweight memory system, completely free and open source. With a single protocol file of about 8 KB, AI agents can give your projects long-term memory.</p>
 <p>Send this to an agent that can read and write files in your workspace.</p>
 <textarea id="short-prompt" aria-label="Setup prompt" rows="2" readonly>Use https://initmem.com/ to set up the initmem memory system in this workspace.</textarea>
-<footer><button data-copy="short-prompt" type="button">Copy prompt</button><a href="./INITMEM.md">Download v0.1.5</a><a href="https://github.com/initmem/initmem/releases/tag/v0.1.5">Release notes</a><span id="status" role="status"></span></footer>
+<footer><button data-copy="short-prompt" type="button">Copy prompt</button><a href="./INITMEM.md">Download v0.1.6</a><a href="https://github.com/initmem/initmem/releases/tag/v0.1.6">Release notes</a><span id="status" role="status"></span></footer>
 <details>
 <summary>Full setup prompt</summary>
 <textarea id="prompt" aria-label="Full setup prompt" readonly>Set up the initmem memory system in this workspace. Download https://initmem.com/INITMEM.md to a temporary location. Check the YAML name `initmem memory protocol` and heading “# initmem memory protocol”, then read the full text. If the download or validation fails, stop and explain why.
 
 Follow the protocol to set up memory. Inspect the persistent entry point you actually load, reuse the authoritative list, and protect existing files and local customizations. For a new setup, default to INITMEM.md and MEMORY.md, choosing unused paths if either name is taken. For an existing setup, follow the update rules.
 
-State in the entry point when to consult and update memory and verify the protocol and list paths. If the list contains a supported conclusion, give me one question I can ask in a fresh conversation.</textarea>
+Configure the protocol’s brief index for retrieval, updates, and checks before and after writing in the persistent entry point you actually load. Verify its section links and list path. If the list contains a supported conclusion, give me one question I can ask in a fresh conversation.</textarea>
 <button type="button" data-copy="prompt">Copy full prompt</button>
 </details>
 <section class="origin"><h2>Behind the name</h2>
