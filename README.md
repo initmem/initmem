@@ -10,7 +10,7 @@ initmem is an extremely lightweight memory system, completely free and open sour
 
 The name initmem brings together init (short for initialize) and memory.
 
-We often begin before we have a blueprint. A developer runs `git init` to start a repository. A child lays out a sheet of paper to draw on. We take a cart as we walk into the grocery store. Each is an easy first step, even before we know what we want to write, draw, or buy.
+We often begin before we have a blueprint. A developer runs `git init` to start a repository. A child lays out a sheet of paper to draw on. We grab a shopping cart as we walk into a supermarket. Each is an easy first step, even before we know what we want to write, draw, or buy.
 
 With initmem, keeping a memory can start just as easily. You can think of it as a lightweight way to remember, a simple memory protocol, or a framework to build on.
 
