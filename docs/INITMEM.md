@@ -1,7 +1,7 @@
 ---
 name: initmem memory protocol
-version: v0.1.6
-release_date: '2026-12-03'
+version: v0.1.7
+release_date: '2026-12-06'
 download_url: https://initmem.com/INITMEM.md
 protocol_type: file-based agent memory protocol
 license: MIT
@@ -32,7 +32,7 @@ Exclude `.initmem/backups/` and `.initmem/upstream/` from routine searches; read
 
 Apply the entry-point update triggers before the task ends. Change only the conclusion at hand and related topics and references, following the process below.
 
-1. Record supported, reusable conclusions within the scope and period of their evidence. One-time requests apply only to that occasion. For conclusions likely to change, record the verification date and source.
+1. Record supported, reusable conclusions within the scope and period of their evidence. Do not record one-time requests, intermediate task states, or transient states verifiable live. For conclusions likely to change, record the verification date and source.
 2. Before writing, check for an existing entry with the same meaning. Put new entries first. When a conclusion changes materially, revise its existing entry and move it to the top. Keep its position for wording-only edits. List order indicates only the sequence of revisions.
 3. For conflicting entries, check conditions and validity periods. State differing conditions explicitly; with matching conditions and insufficient evidence, preserve the disagreement until verified.
 4. Remove obsolete conclusions from the current list, or state their period or scope of validity if they still need to be referenced. Update related topics and links.
