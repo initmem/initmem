@@ -2,7 +2,7 @@
 
 # initmem
 
-initmem is an extremely lightweight memory system, completely free and open source. With a single protocol file of about 8 KB, AI agents can give your projects long-term memory.
+No database. No extra tools. initmem uses a pure Markdown protocol to give any of your projects persistent memory—human-readable and editable, seamlessly compatible with any AI agent.
 
 [中文](docs/zh/README.md) · [Website](https://initmem.com/) · [Read the protocol](docs/INITMEM.md)
 

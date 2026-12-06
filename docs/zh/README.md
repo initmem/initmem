@@ -2,7 +2,7 @@
 
 # initmem
 
-initmem 是一个极轻量的记忆系统，完全开源免费。仅需一个约 8KB 的协议文件，即可让 AI Agent 为你的项目添加长期记忆。
+无需数据库，无需额外工具。initmem 用纯 Markdown 协议为你的任何项目建立持久记忆——人类可读可改，任何 AI Agent 无感适配。
 
 [English](../../README.md) · [官网](https://initmem.com/zh/) · [阅读协议](INITMEM.md)
 
