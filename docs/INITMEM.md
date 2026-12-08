@@ -1,7 +1,7 @@
 ---
 name: initmem memory protocol
-version: v0.1.7
-release_date: '2026-12-06'
+version: v0.1.8
+release_date: '2026-12-08'
 download_url: https://initmem.com/INITMEM.md
 protocol_type: file-based agent memory protocol
 license: MIT
@@ -59,15 +59,17 @@ Keep each operating instruction in one place, loaded through every applicable ag
 
 Stay within the requested scope. A full review covers actual entry points, the list, and all topics, including unreferenced files. Verify conclusions against sources and context, merge equivalents, preserve unresolved disagreements, repair links, and make valid topics reachable from the list.
 
-Before moving content, identify which agents each instruction applies to. Move on-demand facts and decisions from entry points to the list or topics, preserving evidence and conditions. Write the new location, then switch links. From every affected actual entry point, verify protocol and shared-list access, automatic instruction loading, and retrieval by original questions and conditions. Remove old content only after the new location works, then recheck.
+Check persistent entry-point size so it does not exceed agent loading limits or crowd out context. Before moving content, identify which agents each instruction applies to; keep only always-needed operating constraints in the entry point, and move on-demand facts, background, and decisions to the list or topics, preserving evidence and conditions. Write the new location, then switch links. From every affected actual entry point, verify protocol and shared-list access, automatic instruction loading, and retrieval by original questions and conditions. Remove old content only after the new location works, then recheck.
 
 Remove redundant backups only after verifying another complete, recoverable copy and recording its location, never solely by age or count. Report the basis for maintenance and remaining uncertainties.
 
 ## Setup
 
-Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. Preserve existing files, choose unused paths for new ones, and merge existing memories by meaning. On first setup, use the official protocol, keep its original as the update baseline described below, and extract supported, reusable conclusions from available sources and context. For an existing installation, follow the protocol update rules.
+Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. If the workspace is in a version-controlled repository (such as Git) and the user has not specified scope, ask whether memory should be tracked and shared or kept local only; for local-only use, exclude memory files and `.initmem/` via local repository rules (such as `.git/info/exclude`) without modifying tracked entry points or shared ignore files unless asked, and note not to commit them.
 
-Configure the entry-point index, verify protocol, section, and list paths, and report their locations. With supported conclusions, suggest one ordinary question for a fresh conversation.
+Preserve existing files, choose unused paths for new ones, and merge existing memories by meaning. On first setup, use the official protocol, keep its original as the update baseline described below, and extract supported, reusable conclusions from available sources and context. For an existing installation, follow the protocol update rules.
+
+Configure the entry-point index, verify protocol, section, and list paths, and report their locations. If an existing persistent entry point is overly long or mixes in substantial on-demand information, notify the user and offer to split it under the maintenance rules after confirmation. With supported conclusions, suggest one ordinary question for a fresh conversation.
 
 ## Protocol updates
 
