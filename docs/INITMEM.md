@@ -1,7 +1,7 @@
 ---
 name: initmem memory protocol
-version: v0.1.8
-release_date: '2026-12-08'
+version: v0.1.9
+release_date: '2026-12-12'
 download_url: https://initmem.com/INITMEM.md
 protocol_type: file-based agent memory protocol
 license: MIT
