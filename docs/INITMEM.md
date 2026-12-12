@@ -24,9 +24,11 @@ Identify initmem in the persistent instructions the agent actually loads. Includ
 
 ## Retrieval
 
-Search the list by task and conditions. Follow links to verify or expand conclusions; if no match, search topics and original sources. Stop when you have enough information. Skip unchanged content already read.
+Read the authoritative list directly at the path given by the actual entry point, even if the list is ignored. Do not substitute published templates for local files. Look for an entry matching the task and conditions. If the list lacks conditions, exceptions, or evidence needed to apply a conclusion, read the linked topic first. Do not generalize from a single case.
 
-Exclude `.initmem/backups/` and `.initmem/upstream/` from routine searches; read them as needed for version checks, history, recovery, backup maintenance, or protocol updates. Prefer available tools: `rg` or similar to locate content, `cmp` or equivalent to verify byte equality, and `diff` or similar to inspect changes.
+If no entry matches or gaps remain, search topics and original sources. Stop when you have enough information. Reuse unchanged content already read.
+
+Limit retrieval to the active memory collection. In fallback searches, include ignored files only within its known topic directories. Exclude `.initmem/backups/` and `.initmem/upstream/` from routine searches; read them as needed for version checks, history, recovery, backup maintenance, or protocol updates. Prefer available tools: `rg` or similar to locate content, `cmp` or equivalent to verify byte equality, and `diff` or similar to inspect changes.
 
 ## Writing and revision
 
@@ -57,7 +59,7 @@ Keep each operating instruction in one place, loaded through every applicable ag
 
 ## Maintenance
 
-Stay within the requested scope. A full review covers actual entry points, the list, and all topics, including unreferenced files. Verify conclusions against sources and context, merge equivalents, preserve unresolved disagreements, repair links, and make valid topics reachable from the list.
+Stay within the requested scope of the active memory collection. Never put local-only topic content or links to those topics in shared files. A full review covers the collection’s actual entry points, list, and all topics, including unreferenced files. When listing topics, include ignored files only in known topic directories. Verify conclusions against sources and context, merge equivalents, preserve unresolved disagreements, repair links, and make valid topics reachable from the list.
 
 Check persistent entry-point size so it does not exceed agent loading limits or crowd out context. Before moving content, identify which agents each instruction applies to; keep only always-needed operating constraints in the entry point, and move on-demand facts, background, and decisions to the list or topics, preserving evidence and conditions. Write the new location, then switch links. From every affected actual entry point, verify protocol and shared-list access, automatic instruction loading, and retrieval by original questions and conditions. Remove old content only after the new location works, then recheck.
 
@@ -65,11 +67,17 @@ Remove redundant backups only after verifying another complete, recoverable copy
 
 ## Setup
 
-Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. If the workspace is in a version-controlled repository (such as Git) and the user has not specified scope, ask whether memory should be tracked and shared or kept local only; for local-only use, exclude memory files and `.initmem/` via local repository rules (such as `.git/info/exclude`) without modifying tracked entry points or shared ignore files unless asked, and note not to commit them.
+Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. In a version-controlled repository (such as Git), if the scope is unspecified, ask whether to track and share memory or keep it local.
+
+For local-only use:
+
+- First check which entry points, memory files, and files under `.initmem/` are tracked. Local exclusions (such as `.git/info/exclude`) do not untrack files. If the index points to local memory and you verify that the agent loads it automatically, reuse the existing entry point unchanged even if it is tracked.
+- Use untracked paths for any new local entry point, local memory files, and `.initmem/`. Exclude them locally and record a rule not to commit them.
+- Do not change shared files, including tracked entry points and shared ignore files, without permission. If you cannot set up and verify automatic loading of the local index without such changes, explain why and wait for the user’s approval. Never claim automatic loading without verification.
 
 Preserve existing files, choose unused paths for new ones, and merge existing memories by meaning. On first setup, use the official protocol, keep its original as the update baseline described below, and extract supported, reusable conclusions from available sources and context. For an existing installation, follow the protocol update rules.
 
-Configure the entry-point index, verify protocol, section, and list paths, and report their locations. If an existing persistent entry point is overly long or mixes in substantial on-demand information, notify the user and offer to split it under the maintenance rules after confirmation. With supported conclusions, suggest one ordinary question for a fresh conversation.
+Configure the entry-point index if needed, verify protocol, section, and list paths, and report their locations. If an existing persistent entry point is overly long or mixes in substantial on-demand information, notify the user and offer to split it under the maintenance rules after confirmation. With supported conclusions, suggest one ordinary question for a fresh conversation.
 
 ## Protocol updates
 
