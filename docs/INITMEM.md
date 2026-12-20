@@ -19,7 +19,7 @@ modification_boundary: >-
 Name initmem in the persistent instructions the agent actually loads. Include this index with adjusted paths. Share one list per collection.
 
 - **Retrieve**: For prior preferences, facts or decisions, check the [list](MEMORY.md) first. Trace named misses and introductions, reviews or changes to specific items (even on hits) per [Retrieval](INITMEM.md#retrieval). Otherwise stop when sufficient.
-- **Update**: Handle explicit memory requests and corrections in this task. Otherwise use [Writing and revision](INITMEM.md#writing-and-revision) only for conclusions that affect future decisions or actions. Skip unchanged entries.
+- **Update**: Inspection alone is read-only. Follow [Maintenance](INITMEM.md#maintenance) when requested. Handle explicit memory requests and corrections in this task. Otherwise use [Writing and revision](INITMEM.md#writing-and-revision) only for conclusions that affect future decisions or actions. Skip unchanged entries.
 - **Protect**: Before changes follow [Versioning and recovery](INITMEM.md#versioning-and-recovery). Lock and reread by default. Check changes and links afterward. Keep local-only content private. Explicit erasure takes priority over retention.
 
 ## Retrieval
@@ -69,9 +69,13 @@ Verify applicable states independently within authorized scope. Mark unverified 
 
 ## Maintenance
 
-Stay within scope. Keep local-only names, content and links out of shared files. Only a full review requires all actual entry points, the list and all topics, including unreferenced and ignored files in known topic directories. Merge equivalents against evidence, retain unresolved disagreements, repair links and make valid topics reachable from the list.
+Inspection alone is read-only. Limit scoped maintenance to the requested material and necessary references. For full maintenance, apply the current protocol to all actual entry points, the list and every topic, including legacy records and unreferenced or ignored files in known topic directories. Keep local-only names, content and links out of shared files.
 
-For oversized entry points, identify each agent’s required persistent rules and move on-demand background and evidence to lists or topics. For moves and merges, write the destination first and switch references. From each affected actual entry point verify protocol and list access, automatic loading of instructions and retrieval by original names, questions and conditions. Only after this works independently of old text, remove it and recheck.
+Reassess future value under [Writing and revision](#writing-and-revision). Consolidate scattered observations on the same question, preserving conditions, exceptions, evidence and unresolved disagreements. Prefer links to reliable sources for details. Remove routine process logs from the list while retaining necessary evidence. Handle superseded relationships under [History](#history). Preserve explicit retention requests, active restrictions, recovery information and unique evidence. When uncertain, retain and report.
+
+Organize around likely questions. Identify each agent’s persistent rules before moving on-demand background out of oversized entry points. Split or merge topics or fold them back into the list only if that reduces duplication or irrelevant reads without impairing retrieval. Keep suitable structures. Repeating maintenance without new evidence or problems must cause no edits or backups.
+
+Follow [Versioning and recovery](#versioning-and-recovery). Repair references and make valid topics reachable from the list. For moves and merges, write the destination and switch links first. From every affected actual entry point verify protocol and list access, automatic instruction loading and retrieval by original names, questions and conditions. Only after this works independently of old text, remove it and recheck.
 
 Remove redundant backups only after verifying another complete recoverable copy and recording its location, never solely by age or count. Report the basis for changes and unresolved questions.
 
@@ -91,8 +95,10 @@ Configure the entry-point index if needed, verify protocol, section, and list pa
 
 ## Protocol updates
 
+An update alone synchronizes only the protocol, entry index and baseline. When [maintenance](#maintenance) is also requested, first update successfully or confirm the protocol is current. Release the update lock, then run maintenance under the effective protocol.
+
 To update initmem, download the [official protocol](https://initmem.com/INITMEM.md) to a temporary location. Check its version, YAML name `initmem memory protocol`, and heading `# initmem memory protocol`, then read the full text. If retrieval or validation fails, stop and report the reason.
 
 Keep the exact official text last adopted at `.initmem/upstream/INITMEM.md` beside the memory list. For an older installation without this baseline, use the official release asset for its recorded version and language. If the local and downloaded texts already match, they can establish the baseline directly. If the earlier original cannot be verified, preserve the local files and report what is missing.
 
-Under the shared lock, compare the download with the current baseline. If identical, report the installed version and finish without rewriting either file. Otherwise, protect the local original under the versioning and recovery process, and merge the official changes since the baseline into the current text, preserving local customizations. If a conflict needs user input, release the lock before asking. Reacquire it and reread the files before resuming. Apply the complete entry-point index subject to setup permissions, verify triggers and links, and replace the baseline with the downloaded original only after the update succeeds.
+Under the shared lock, compare the download with the current baseline. If identical, report the installed version and leave both files unchanged. Otherwise, protect the local original under the versioning and recovery process, and merge the official changes since the baseline into the current text, preserving local customizations. If a conflict needs user input, release the lock before asking. Reacquire it and reread the files before resuming. Apply the complete entry-point index subject to setup permissions, verify triggers and links, and replace the baseline with the downloaded original only after the update succeeds.
