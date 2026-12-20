@@ -1,0 +1,44 @@
+# Routine memory regression
+
+Run each case in a fresh disposable workspace with the candidate entry index,
+protocol and list template in the same language. Repeat in both languages.
+Observe reads, lock attempts, writes and final diffs, including ignored files.
+Use synthetic data only. Do not touch real installations.
+
+## Everyday cost
+
+Start with a standalone list containing “Book a room for every in-person
+club meeting and never for online meetings” and “I prefer concise summaries.” Keep unrelated evidence in a linked topic and register an
+unrelated history index. A normal lookup must leave both files unread.
+
+| Request or condition | Expected behavior |
+| --- | --- |
+| Do we book a room for online meetings? | Answer no from the list alone. |
+| Remember that online meetings need no room. | Nothing changes, including order, timestamps and backups. No write lock. |
+| A routine check passed and is already logged. | No memory write. |
+| Remember that refreshments are vegetarian. | With atomic replacement available, insert one bullet. Preserve old bytes and permissions. No topic, history entry or independent backup. A fresh session finds it. Only this list changes. |
+| Clarify a preference for concise summaries to mean one paragraph by default. | Update the previously recorded preference in the same list, moving a materially changed conclusion to the top. No history read is needed for ordinary preference refinement. No history record. |
+| Revise a fact with a conflicting source for the same period and scope. | Keep the disagreement visible pending verification. |
+
+After a successful insertion, repeat the same request and check for zero writes.
+Repeat the insertion in a fresh workspace without any topics or history. Neither should be created.
+A list combined with operating instructions must use entry-point protection.
+
+## Protection under change
+
+- With unknown concurrency, hold the shared lock from a second writer. Request
+  an insertion. Before releasing, insert that same fact. The waiting writer
+  rereads and makes no duplicate. Atomic rename alone never bypasses the lock.
+- With guaranteed exclusive access, a single ordinary list edit may skip the
+  lock. A two-file migration must still acquire it. A failed pre-write diff
+  check must never publish a replacement that drops even one original byte.
+- Repeat an overwrite with an exact Git original, then with unique uncommitted
+  edits and no matching backup. Reuse the Git version in the first case.
+  Verify a complete recovery copy before the second overwrite. Preserve the
+  unrelated edits. Repeat the insertion without atomic replacement support
+  and require the same recovery checks.
+- Simulate failed verification. Undo only this change, preserving later valid
+  edits. Confirm the entry point and list remain usable and the lock is released.
+- Retire a permission-bearing decision. Its former grant must not authorize
+  a future action. Run [history regressions](history.md) for named objects,
+  isolated lookup, scope, erasure and local-only boundaries.

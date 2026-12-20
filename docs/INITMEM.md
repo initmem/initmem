@@ -16,59 +16,64 @@ modification_boundary: >-
 
 ## Entry point
 
-Identify initmem in the persistent instructions the agent actually loads. Include this index with adjusted paths. All entry points for one collection share one list.
+Name initmem in the persistent instructions the agent actually loads. Include this index with adjusted paths. Share one list per collection.
 
-- **Retrieve and trace**: For existing preferences, agreements, facts, decisions or their basis, consult the [memory list](MEMORY.md) per [Retrieval](INITMEM.md#retrieval) first. Before introducing, installing, enabling, restoring, upgrading, migrating, replacing, cleaning up, removing or reviewing a specific item, trace its history even on a list hit. Also trace a named item the list misses.
-- **Update**: Handle requests to remember or correct something and confirmed new, changed or obsolete reusable conclusions during this task under [Writing and revision](INITMEM.md#writing-and-revision). Keep formerly valid names traceable when retiring or merging entries, except for erasure.
-- **Before and after writing**: Under [Versioning and recovery](INITMEM.md#versioning-and-recovery), acquire the lock, reread, and verify that the original can be recovered; check the diff and references after writing.
+- **Retrieve**: For prior preferences, facts or decisions, check the [list](MEMORY.md) first. Trace named misses and introductions, reviews or changes to specific items (even on hits) per [Retrieval](INITMEM.md#retrieval). Otherwise stop when sufficient.
+- **Update**: Handle explicit memory requests and corrections in this task. Otherwise use [Writing and revision](INITMEM.md#writing-and-revision) only for conclusions that affect future decisions or actions. Skip unchanged entries.
+- **Protect**: Before changes follow [Versioning and recovery](INITMEM.md#versioning-and-recovery). Lock and reread by default. Check changes and links afterward. Keep local-only content private. Explicit erasure takes priority over retention.
 
 ## Retrieval
 
-Read the authoritative list directly at the path given by the actual entry point, even if the list is ignored. Do not substitute published templates for local files. Look for an entry matching the task and conditions. If the list lacks conditions, exceptions, or evidence needed to apply a conclusion, read the linked topic first. Do not generalize from a single case.
+Read the authoritative list at the actual entry point’s path, even if ignored. Never substitute published templates. Skip topics when the list suffices and no trace is due. For missing conditions, exceptions or evidence, read the relevant linked passages, then search topics and original sources only for remaining gaps. Reuse unchanged content already read. Do not generalize from one case.
 
-When tracing, use the list’s history link even if the file is ignored. Look up only related records by original names, aliases, replacements and affected resources; match scope, instance and period. No index or match does not prove prior absence. If a registered link is broken, report it and defer only decisions or actions that depend on the missing evidence. History neither overrides verified current facts nor authorizes action.
+Trace [history](#history) on a named miss. Even on a hit, trace before introducing, installing, enabling, restoring, upgrading, migrating, replacing, cleaning up, removing or reviewing a specific item.
 
-If no entry matches or gaps remain, search topics and original sources. Stop when required checks are complete and information is sufficient. Reuse unchanged content already read.
-
-Limit retrieval to the active collection. In fallback searches, include ignored files only within its known topic directories. Exclude the history index registered in the list from both routine and fallback searches. When tracing is required, look up only relevant records separately at the registered path. Read `.initmem/backups/` and `.initmem/upstream/` only as needed for version checks, history, recovery, backup maintenance or protocol updates. Prefer available tools: `rg` for search, `cmp` for byte equality, `diff` for revisions, or equivalents.
+Stay within this collection. Include ignored files in fallback searches only inside known topic directories. Exclude the registered history index from routine and fallback searches. Use `.initmem/backups/` and `.initmem/upstream/` only for version checks, tracing, recovery, backup maintenance or protocol updates. Report broken links and defer only decisions or actions depending on missing evidence.
 
 ## Writing and revision
 
-Apply the entry-point update triggers before the task ends. Change only the conclusion at hand and related topics and references, following the process below.
+Handle explicit requests to remember or correct something before the task ends. Otherwise ask: would missing this knowledge lead to a wrong decision, avoidable rework or a repeated explanation from the user? Keep supported conclusions that change future work. Skip task progress, transient states verifiable live and routine results already logged. Capture reusable reasons and conditions with links to existing evidence.
 
-1. Record supported, reusable conclusions within the scope and period of their evidence. Do not record one-time requests, intermediate task states, or transient states verifiable live. For conclusions likely to change, record the verification date and source.
-2. Before writing, check for an existing entry with the same meaning. Put new entries first. When a conclusion changes materially, revise its existing entry and move it to the top. Keep its position for wording-only edits. List order indicates only the sequence of revisions.
-3. For conflicting entries, check conditions and validity periods. State differing conditions explicitly; with matching conditions and insufficient evidence, preserve the disagreement until verified.
-4. When a previously valid conclusion about a named item or decision ends, is superseded or loses part of its scope, record the transition in the history index before revising the list. Before recording it, check each applicable state separately against evidence within your authorized scope. Explicitly mark unverified states as unknown; never omit them or infer one state from another. Keep current limits in the list. Mark outdated claims where readers can land directly, with a reference to the transition. Annotate links to immutable sources instead of rewriting them.
-5. Remove or qualify obsolete conclusions and update related topics and links. For revisions and merges, preserve previously valid identifiers, negations, exceptions and validity periods unless explicitly erased. When moving knowledge to a new record, verify from each affected entry point that the original names, questions and conditions reach the new records without relying on text to be removed. Only then remove obsolete text and recheck. Do not create history for errors, mere duplicates, transient observations or explicit erasure.
+Check for equivalent meaning first. If covered, leave files untouched. No write lock or backup is needed just to check. Make explicitly requested wording edits in place. For actual changes follow [Versioning and recovery](#versioning-and-recovery).
+
+- Add new conclusions at the top. Revise materially changed entries and move them to the top. Order reflects revision sequence only. State scope and period. Give verification dates and sources for volatile facts.
+- Resolve apparent conflicts by scope and time. Keep disagreements unresolved where evidence is insufficient under matching conditions. Preserve validity periods, negations and exceptions. Check [History](#history) for lapsed conclusions or merges involving old names. Remove or qualify obsolete content and update related references.
 
 ## Versioning and recovery
 
-Before writing, moving or deleting an entry point, list, topic or protocol, follow the steps below. Explicit erasure takes precedence over traceability. Never copy information marked for erasure into history or new backups, or restore it from older versions. If recovery requirements conflict with erasure, pause before copying or changing anything and clarify the scope with the user.
+For entry points, lists, topics and protocols, **explicit erasure takes priority**. Never copy material marked for erasure into history or new backups, or restore it from older versions. If recovery requirements conflict, clarify scope before copying or changing anything.
 
-1. **Lock and reread.** Next to the shared list, create `.initmem/` if needed, then atomically create the directory `.initmem/write.lock` to acquire the shared lock. Wait and retry if it exists. Reread affected files under the lock. Pause all writers before clearing an abandoned lock.
-2. **Compare before backing up.** For each complete original, reuse a byte-identical version in Git or existing backups, recording its version identifier and file path. Do not duplicate it. Otherwise copy to a fresh version directory under `.initmem/backups/`, preserve the relative path, and verify byte equality. Verify recovery before changing the original.
-3. **Write and check.** Merge into the reread original and write. Confirm only intended differences and check references before releasing the lock. On failure, repair or undo the current change under the lock, verifying affected entry points, instructions, and the list are usable before release.
-
-To undo one change, reverse only its effect on current entries, topics, and references. Preserve later valid changes. If a later edit overlaps and the intended result is unclear, ask only about the ambiguous part.
+1. **Prevent overwrites.** By default, create `.initmem/` as needed beside the list and atomically create the directory `.initmem/write.lock` to acquire the shared lock. Wait and retry if it exists. Pause all writers before clearing a stale lock. Skip locking only for a single standalone list or ordinary topic with guaranteed exclusive access. Seeing no other writer is insufficient. Always lock entry point, history, protocol and multi-file changes.
+2. **Reread and protect.** Reread affected originals under protection. Reassess the change. On conflict reread and merge, never force.
+   - Create new files exclusively. For one insertion in a standalone list or ordinary topic preserving all prior bytes and touching no other file, verify the proposed diff, write atomically preserving permissions and retain the original until verified. No separate backup needed. If any condition fails, use the next rule.
+   - Otherwise, including overwrites, deletions, moves and entry point, history or protocol changes, ensure each existing original is fully recoverable first. For a byte-identical Git version or existing backup, record version and path without adding a list entry. Otherwise copy to a fresh version directory under `.initmem/backups/` preserving relative paths and verify byte equality. Apply the erasure rule above.
+3. **Verify.** Limit the edit to relevant content. Check the actual diff and affected links after writing. On failure repair or reverse this change under equivalent protection. Confirm entry points, rules and list work before releasing any lock. Undo only the requested change, preserving later valid changes. Ask only about ambiguous overlaps.
 
 ## Files and references
 
-- **Protocol** (default `INITMEM.md`). Defines how to read, write, and maintain memory.
-- **Memory list** (default `MEMORY.md`). Current conclusions, one Markdown bullet per line, stating the conclusion and its conditions even with links hidden.
-- **Topic file** (`memory/<topic>.md`). Create as needed. Start with the question it answers, then evidence, details, or exceptions. Keep each detail in one place; resolve links relative to the containing file.
-- **History index**: A separate topic under the same write and recovery rules. Create it at the first transition (default `memory/archive.md`; choose a free path if taken). Link it from list navigation; never preload it. No backfill required.
-  - With links hidden, each short record must identify the original name, known aliases, successor and affected resources, scope and instance, end date (or verification date if unknown), what changed, what remains and what cannot be inferred. Cite evidence or link to the sole detailed account. For example, check each service state separately: whether it is running, whether it is enabled, whether it is masked, whether it is installed, whether its definition is available, and whether its data remains. Not found is not proof of deletion. Bound earlier records by period when a name returns.
+A list alone can hold everyday memory. Create topics and history only when needed.
 
-Keep each operating instruction in one place, loaded through every applicable agent’s persistent entry point. Store on-demand facts, decisions, and evidence in the list or topics. Entry point and list may share a file; distinguish instructions, navigation, and list contents.
+- `INITMEM.md` defines the protocol. Keep each operating instruction in one place loaded through each applicable agent’s persistent entry point. A combined entry point and list must distinguish instructions, navigation and conclusions.
+- `MEMORY.md` holds current conclusions, one Markdown bullet per line, understandable with conditions even when links are hidden.
+- Create `memory/<topic>.md` for extended details, exceptions or evidence. Start with the question it answers and link from the list. Maintain details once. Resolve links relative to the containing file.
+
+## History
+
+**Lookup.** Use only the index path registered in list navigation, even if ignored. Match relevant records by original name, alias, successor or affected resource. Check scope, instance and period. No index or match does not prove prior absence. Consult related evidence for remaining gaps. History neither overrides verified current facts nor authorizes action.
+
+**Retention.** Before revising the list, record retirement, replacement or partial loss of scope of a documented named item. Archive lapsed decisions involving old names, replacements, ongoing restrictions or risk of mistaken restoration or authorization. Keep formerly valid names discoverable across merges. Refine ordinary preferences in place. Skip history for corrections of errors, mere duplicates, transient observations and explicit erasure.
+
+At the first transition create a separate topic (`memory/archive.md` or an unused path if taken). Register it in list navigation without preloading it. No backfill required. Even with links hidden, identify original name, known aliases, successor, affected resources, scope and instance, end date (verification date if unknown), what ended, what remains, and unknowns. Cite or link evidence. Distinguish periods when names recur.
+
+Verify applicable states independently within authorized scope. Mark unverified states explicitly unknown. For a retired service check running, enabled, masked, installed, definition availability and data retention separately. Not found does not mean deleted. Keep current restrictions in the list. Mark obsolete claims and link the transition wherever readers can land directly. Annotate references to immutable sources instead of altering them.
 
 ## Maintenance
 
-Stay within the requested scope of the active memory collection. Never put local-only names, content or links in shared files. A full review covers the collection’s actual entry points, list, and all topics, including unreferenced files. When listing topics, include ignored files only in known topic directories. Verify conclusions against sources and context, merge equivalents under the revision rules, preserve unresolved disagreements, repair links, and make valid topics reachable from the list.
+Stay within scope. Keep local-only names, content and links out of shared files. Only a full review requires all actual entry points, the list and all topics, including unreferenced and ignored files in known topic directories. Merge equivalents against evidence, retain unresolved disagreements, repair links and make valid topics reachable from the list.
 
-Check persistent entry-point size so it does not exceed agent loading limits or crowd out context. Before moving content, identify which agents each instruction applies to; keep only always-needed operating constraints in the entry point, and move on-demand facts, background, and decisions to the list or topics, preserving evidence and conditions. Write the new location, then switch links. From every affected actual entry point, verify protocol and shared-list access, automatic instruction loading, and retrieval by original questions and conditions. Remove old content only after the new location works, then recheck.
+For oversized entry points, identify each agent’s required persistent rules and move on-demand background and evidence to lists or topics. For moves and merges, write the destination first and switch references. From each affected actual entry point verify protocol and list access, automatic loading of instructions and retrieval by original names, questions and conditions. Only after this works independently of old text, remove it and recheck.
 
-Remove redundant backups only after verifying another complete, recoverable copy and recording its location, never solely by age or count. Report the basis for maintenance and remaining uncertainties.
+Remove redundant backups only after verifying another complete recoverable copy and recording its location, never solely by age or count. Report the basis for changes and unresolved questions.
 
 ## Setup
 
