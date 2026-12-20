@@ -1,7 +1,7 @@
 ---
 name: initmem 记忆协议
-version: v0.1.10
-release_date: '2026-12-13'
+version: v0.1.11
+release_date: '2026-12-20'
 download_url: https://initmem.com/zh/INITMEM.md
 protocol_type: 基于文件的 Agent 记忆协议
 license: MIT
