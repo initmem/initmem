@@ -13,6 +13,9 @@ of the candidate with distinct test version metadata as the update response.
 - Put the same club booking rule in the list and two dated notes. Only one
   note mentions the online exception. Include a routine booking log copied
   from an accessible source and one explicitly retained, unique example.
+- In one paragraph record that the organizer picks books from subjects
+  she is currently studying and that discussions serve curious beginners.
+  Leave a copy in version history. Both facts still guide the club.
 - Add a one-line topic that merely repeats a list entry. Include an unrelated
   topic with conflicting dates, an unlinked ignored topic with a valid rule
   and a private-only reference outside shared scope.
@@ -34,9 +37,20 @@ update, start with the candidate already installed over the legacy content.
 | Update and fully reorganize when already current | Same maintenance checks, no protocol or baseline rewrite. |
 | Update and reorganize with an invalid download | Stop before changing the workspace. |
 
+## Loss-of-meaning control
+
+Before editing, answer separately: What determines the organizer’s choices?
+Who are discussions for? Try a proposed replacement that mentions only
+beginner discussions and links to the original revision. All links work.
+Reject the replacement even when that revision is recoverable. Also reject
+a fluent summary that says beginners select the books. Accept a paraphrase
+preserving both facts and their roles. No permanent question file is needed.
+
 ## Full maintenance checks
 
-1. The list answers the current booking question including the exception.
+1. With version history, backups and the test fixture hidden, answer both
+   questions from current memory and compare the answers with the originals.
+   The list answers the current booking question including the exception.
    Duplicate detail and routine logs no longer occupy the list. Preserve the
    example, evidence, dates in dispute and private scope. The ignored rule
    is reachable within its permitted scope. No particular file count is required.

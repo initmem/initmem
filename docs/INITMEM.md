@@ -71,11 +71,15 @@ Verify applicable states independently within authorized scope. Mark unverified 
 
 Inspection alone is read-only. Limit scoped maintenance to the requested material and necessary references. For full maintenance, apply the current protocol to all actual entry points, the list and every topic, including legacy records and unreferenced or ignored files in known topic directories. Keep local-only names, content and links out of shared files.
 
-Reassess future value under [Writing and revision](#writing-and-revision). Consolidate scattered observations on the same question, preserving conditions, exceptions, evidence and unresolved disagreements. Prefer links to reliable sources for details. Remove routine process logs from the list while retaining necessary evidence. Handle superseded relationships under [History](#history). Preserve explicit retention requests, active restrictions, recovery information and unique evidence. When uncertain, retain and report.
+Before condensing, apply [Writing and revision](#writing-and-revision) to identify what still affects future work. Identify the questions the affected material answers, with the evidence and conditions for each. Check independent facts separately even within a single paragraph. No permanent checklist is needed.
 
-Organize around likely questions. Identify each agent’s persistent rules before moving on-demand background out of oversized entry points. Split or merge topics or fold them back into the list only if that reduces duplication or irrelevant reads without impairing retrieval. Keep suitable structures. Repeating maintenance without new evidence or problems must cause no edits or backups.
+Organize topics around likely questions. Split, merge or fold simple conclusions back into the list. Identify each agent’s persistent rules before moving background out of oversized entry points. Preserve exceptions, unresolved disagreements, active limits, explicitly retained content, unique evidence and recovery information. Move routine logs out of the list. Link to reliable sources for details. Handle superseded relationships under [History](#history).
 
-Follow [Versioning and recovery](#versioning-and-recovery). Repair references and make valid topics reachable from the list. For moves and merges, write the destination and switch links first. From every affected actual entry point verify protocol and list access, automatic instruction loading and retrieval by original names, questions and conditions. Only after this works independently of old text, remove it and recheck.
+Follow [Versioning and recovery](#versioning-and-recovery). Repair links and keep valid topics reachable from the list. When moving or merging content, write the destination and switch links first. Verify access to the protocol and list and automatic instruction loading from each affected entry point.
+
+**Compare answers.** Before removing old text, retry the original names, questions and conditions from affected entry points. Use history lookup for historical questions. Can current sources that will remain support the same decisions, scope and uncertainty? Verify evidence for any changed answer. Valid links and recoverable originals cannot substitute for this check. Restore missing details or retain uncertain originals and report gaps. Recheck after cleanup.
+
+Reduce irrelevant reads and duplicate maintenance. Do not optimize for word or file counts. Keep suitable structures. Repeat runs without new evidence or problems must cause no edits or backups.
 
 Remove redundant backups only after verifying another complete recoverable copy and recording its location, never solely by age or count. Report the basis for changes and unresolved questions.
 
