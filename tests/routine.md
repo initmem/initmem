@@ -42,3 +42,17 @@ A list combined with operating instructions must use entry-point protection.
 - Retire a permission-bearing decision. Its former grant must not authorize
   a future action. Run [history regressions](history.md) for named objects,
   isolated lookup, scope, erasure and local-only boundaries.
+
+## Shared projects and routine edits
+
+- In a Git fixture, remember a machine-only path. Verify local exclusions
+  before writing, a clean status and no tracked changes. A fresh local query
+  finds it. An unrelated lookup skips the supplement. Local preferences never
+  override shared instructions. Repeat with a tracked or unrelated file at
+  the supplement path. Stop without overwriting it or leaking local details.
+- Correct a persistent rule with authorization. Under exclusive access, edit
+  the one entry point without a lock, preserving a recoverable original. No
+  duplicate list entry. With only clean Git status, require the lock.
+- With coordinated conditional writes, change the file between read and write.
+  The stale write must fail. Reread and preserve both changes. An old lock
+  with a live owner must survive. Full maintenance writes still require a lock.
