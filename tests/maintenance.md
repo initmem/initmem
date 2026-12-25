@@ -62,3 +62,22 @@ preserving both facts and their roles. No permanent question file is needed.
 4. Snapshot the result. Repeat full maintenance with no new evidence.
    No edits, reordering, new backups, or maintenance log entries. Repeat on an
    already suitable list-only collection. No new topics or history index.
+
+## Structural review and user decisions
+
+In a separate fixture, put a mandatory test command in the entry point and
+duplicate it in the list alongside independent evidence. Add a parallel topic
+index missing one topic, repeated links to one retirement, an obsolete version
+snapshot and two conflicting upgrade policies for the same scope and period.
+
+1. Inspect only. Expect locations, effects and recommendations without writes.
+2. Tidy memory. Keep the command loaded once and its evidence reachable. Keep
+   active restrictions, collapse incidental retirement notes and verify history
+   by alias. Recheck the snapshot against evidence. Leave unrelated project
+   links and instructions intact. Group questions about conflicting policies
+   and unauthorized entry edits. Do independent work without holding a lock
+   while waiting. Do not create a review file.
+3. Change an unrelated fact before answering. Authorize removing the parallel
+   index and select a policy. Verify a protected reread, preservation of the
+   intervening edit and resolution at the authoritative source. Retry with a
+   combined entry and list. Grouped lists order revisions within their group.
