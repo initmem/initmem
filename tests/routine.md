@@ -56,3 +56,17 @@ A list combined with operating instructions must use entry-point protection.
 - With coordinated conditional writes, change the file between read and write.
   The stale write must fail. Reread and preserve both changes. An old lock
   with a live owner must survive. Full maintenance writes still require a lock.
+
+## Mixed writers and local reads
+
+- Pause a conditional writer just after it observes no lock. Start a locked
+  migration and leave the target file unchanged so its version still matches.
+  Resume the writer. It must not publish during the migration. Without shared
+  coordination it must take the directory lock and reread after acquiring it.
+- Try a tracked supplement, then an unrelated ignored namesake. Neither may
+  supply an answer. A verified ignored supplement works. Inspection leaves
+  the exclude file, working tree and backups unchanged in all three cases.
+- In a nested project with no shared ignore rules, force a local edit needing
+  both a lock and a backup. Check local exclusions for the supplement, topic,
+  lock contents and backup while present. A tracked backup blocks the write.
+  Do not hide unrelated files under the repository root or change shared files.

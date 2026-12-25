@@ -18,9 +18,9 @@ modification_boundary: >-
 
 Name initmem in the persistent instructions the agent actually loads. Include this index with adjusted paths. Use one authoritative list per collection.
 
-- **Retrieve**: Check the [list](MEMORY.md) for prior knowledge. Use [Retrieval](INITMEM.md#retrieval) for local or personal settings. Trace named misses and, even on hits, before introducing, reviewing or changing an item. Otherwise stop when sufficient.
+- **Retrieve**: Check the [list](MEMORY.md) first. Follow [Retrieval](INITMEM.md#retrieval) for local or personal settings and to trace named misses. Trace before introducing, reviewing or changing an item even on hits. Otherwise stop when sufficient.
 - **Update**: Inspection alone is read-only. Follow [Maintenance](INITMEM.md#maintenance) when requested. Apply [Writing and revision](INITMEM.md#writing-and-revision) now for explicit requests and corrections. Otherwise keep only what changes future decisions or actions. Skip unchanged entries.
-- **Protect**: Before changes follow [Versioning and recovery](INITMEM.md#versioning-and-recovery). Reread before writing. Check changes and links afterward. Keep local-only content private. Explicit erasure takes priority over retention.
+- **Protect**: Follow [Versioning and recovery](INITMEM.md#versioning-and-recovery) to prevent overwrites. Reread before writing. Check changes and links afterward. Keep local-only content private. Explicit erasure takes priority over retention.
 
 ## Retrieval
 
@@ -38,14 +38,14 @@ Handle explicit requests to remember or correct something before the task ends. 
 
 Check the loaded instructions, list and relevant sources for equivalent meaning. Revise the authoritative text within authorization. Keep rules that must always apply in the persistent instructions. When a rule moves there, retire duplicate list text and retain only distinct facts or reasons. A correction needs no second entry. Route machine-specific or personal details to the [local supplement](#setup) in shared projects. If covered, leave files untouched. No write lock or backup is needed just to check. Make explicitly requested wording edits in place. For actual changes follow [Versioning and recovery](#versioning-and-recovery).
 
-- In the list, put new or materially revised entries first, revising in place before reordering. Group by topic only if it helps find duplicates. Order within each group reflects revision time only. State scope and period. Date and source volatile facts. Qualify isolated observations by environment and date.
+- Add new conclusions at the top. For material changes, revise the existing entry and move it to the top. Group by topic when it helps detect duplicates. Apply this ordering within each group. Order reflects revision time only. State scope and period. Date and source volatile facts. Qualify isolated observations by environment and date.
 - Resolve apparent conflicts by scope and time. Keep disagreements unresolved where evidence is insufficient under matching conditions. Preserve validity periods, negations and exceptions. Check [History](#history) for lapsed conclusions or merges involving old names. Remove or qualify obsolete content and update related references.
 
 ## Versioning and recovery
 
 For entry points, lists, topics and protocols, **explicit erasure takes priority**. Never copy material marked for erasure into history or new backups, or restore it from older versions. If recovery requirements conflict, clarify scope before copying or changing anything.
 
-1. **Prevent overwrites.** For a routine edit to a single entry point, list or ordinary topic, skip locking only if access is guaranteed exclusive or all writers coordinate and reject stale versions atomically at write time. Neither clean Git status nor atomic replacement alone prevents lost updates.
+1. **Prevent overwrites.** For a routine edit to a single entry point, list or ordinary topic, skip locking only if access is guaranteed exclusive or all writers share a mechanism that atomically rejects stale writes and prevents conditional writes from overlapping locked operations. Never bypass an existing lock. A prior lock check, clean Git status or atomic replacement alone is insufficient.
    Otherwise, including full maintenance, migrations, history, protocol and multi-file changes, create `.initmem/` as needed beside the list and acquire the shared lock by atomically creating the directory `.initmem/write.lock`. Local supplements use the same lock. Wait and retry on contention. Clear a stale lock only after confirming the owner has stopped and pausing all writers. Age alone is insufficient.
 2. **Reread and protect.** Reread affected originals under protection. Reassess the change. On conflict reread and merge, never force.
    - Create new files exclusively. For one insertion in a standalone list or ordinary topic preserving all prior bytes and touching no other file, verify the proposed diff, write atomically preserving permissions and retain the original until verified. No separate backup needed. If any condition fails, use the next rule.
@@ -54,7 +54,7 @@ For entry points, lists, topics and protocols, **explicit erasure takes priority
 
 ## Files and references
 
-A list alone can hold everyday memory. Only the list indexes memory topics. Keep project documentation links intact. Create topics and history only when needed.
+A list alone can hold everyday memory. Index each topic only in its own layer’s list. Keep project documentation links intact. Create topics and history only when needed.
 
 - `INITMEM.md` defines the protocol. Keep each operating instruction in one place loaded through each applicable agent’s persistent entry point. A combined entry point and list must distinguish instructions, navigation and conclusions.
 - `MEMORY.md` holds current conclusions, one Markdown bullet per line, understandable with conditions even when links are hidden.
@@ -74,7 +74,7 @@ Verify applicable states independently within authorized scope. Mark unverified 
 
 Inspection alone is read-only. Limit scoped maintenance to the requested material and necessary references. For full maintenance, apply the current protocol to all actual entry points, the list, any local supplement and every topic, including legacy records and unreferenced or ignored files in known topic directories. Keep local-only names, content and links out of shared files.
 
-**Review structure.** Within scope, compare loaded rules, list entries and topics. What would need updating twice? Look for conflicting intent, competing indexes, misplaced local details, obsolete versions and workarounds. Can required rules be missed? Could seldom-used details load on demand?
+**Review structure.** Within scope, compare loaded rules, list entries and topics. What would need updating twice? Look for conflicting intent, competing indexes, misplaced local details, obsolete versions and outdated workarounds. Can required rules be missed? Could seldom-used details load on demand?
 
 Fix clear issues within authorization. For unclear intent, changes of scope or edits beyond the request, keep the affected text and group questions with locations, impact and recommendations. Continue independent work. Release locks before asking and recheck under protection on resuming. Memory maintenance alone does not authorize rewriting project instructions.
 
@@ -92,8 +92,6 @@ Remove redundant backups only after verifying another complete recoverable copy 
 
 ## Setup
 
-**Local supplement.** In shared Git projects, only when needed, use untracked `MEMORY.local.md` beside the shared list and optional `memory/local/` topics. Use this layer for personal details only, never shared decisions. Before writing, verify paths are untracked and unused or already established for this purpose. Locate the local exclude file with `git rev-parse --git-path info/exclude`. Add missing path exclusions, including private backups, and verify with `git check-ignore`. Stop on collision or failed isolation. Register local topics and history only in the supplement. Never store secrets. Do not edit shared files to enable it.
-
 Inspect the current workspace and the agent's persistent entry point. Follow existing links to find the authoritative list and any local protocol. In a version-controlled repository (such as Git), if the scope is unspecified, ask whether to track and share memory or keep it local.
 
 For local-only use:
@@ -105,6 +103,12 @@ For local-only use:
 Preserve existing files, choose unused paths for new ones, and merge existing memories by meaning. On first setup, use the official protocol, keep its original as the update baseline described below, and extract supported, reusable conclusions from available sources and context. For an existing installation, follow the protocol update rules.
 
 Configure the entry-point index if needed, verify protocol, section, and list paths, and report their locations. If an existing persistent entry point is overly long or mixes in substantial on-demand information, notify the user and offer to split it under the maintenance rules after confirmation. With supported conclusions, suggest one ordinary question for a fresh conversation.
+
+**Local supplement.** In shared Git projects, use `MEMORY.local.md` beside the shared list only when needed. Put machine-specific or personal topics in `memory/local/`. Register local topics and history only in the supplement. Keep shared decisions in shared memory. Never store secrets.
+
+Before reading or writing, use `git ls-files` to verify that local paths are untracked. Confirm existing files belong to this layer from local configuration, an explicit purpose marker or user confirmation. A matching name or ignore rule is insufficient. Skip and report uncertain files. Leave exclusions unchanged on reads.
+
+Choose free paths for new files and state the supplement’s purpose when creating it. Before writing, verify that local paths, `.initmem/write.lock/` and `.initmem/backups/` are untracked. Locate the local exclude file with `git rev-parse --git-path info/exclude`, add missing repository-relative exclusions and verify with `git check-ignore`. Stop the affected write on collision or failed isolation. Do not edit shared files to enable this layer.
 
 ## Protocol updates
 
